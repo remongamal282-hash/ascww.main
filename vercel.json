@@ -6,6 +6,8 @@
     }
   },
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/sitemap-:part.xml", "destination": "/api/sitemap?part=:part" },
     { "source": "/news/:id", "destination": "/api/ssr?type=news&id=:id&routeBase=/news" },
     { "source": "/news-company/:id", "destination": "/api/ssr?type=news&id=:id&routeBase=/news-company" },
     { "source": "/projects/:id", "destination": "/api/ssr?type=project&id=:id&routeBase=/projects" },

@@ -9,12 +9,13 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-gallery-manifest.js && npm run typecheck && vite build",
+    "build": "node scripts/generate-gallery-manifest.js && node scripts/generate-sitemap.js && npm run validate:sitemap && npm run typecheck && vite build",
     "bundle:server": "npm run build && node scripts/create-deploy-bundle.js",
     "preview": "vite preview",
     "start": "node server.js",
     "start:prod": "node server.js",
     "typecheck": "tsc --noEmit",
+    "validate:sitemap": "node scripts/validate-sitemap.js",
     "build:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.generated.css --minify",
     "watch:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.generated.css --watch"
   },

@@ -4,6 +4,7 @@ import path from 'path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'url';
 import ssrHandler from './api/ssr.js';
+import sitemapHandler from './api/sitemap.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -478,6 +479,17 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname.startsWith('/api/')) {
     await proxyApiRequest(req, res, requestUrl);
+    return;
+  }
+
+  const sitemapMatch = pathname.match(/^\/sitemap(?:-(\d+))?\.xml$/);
+  if (sitemapMatch) {
+    const sitemapReq = {
+      method: req.method,
+      query: sitemapMatch[1] ? { part: sitemapMatch[1] } : {},
+      headers: req.headers,
+    };
+    await sitemapHandler(sitemapReq, createSsrResponseAdapter(res));
     return;
   }
 
